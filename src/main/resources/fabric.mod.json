@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "creativebb",
+  "version": "${version}",
+  "name": "CreativeBB",
+  "description": "Modern creative inventory browser for Fabric.",
+  "authors": ["Cozynxis"],
+  "environment": "client",
+  "entrypoints": {"client": ["dev.cozynxis.creativebb.CreativeBBClient"]},
+  "mixins": ["creativebb.mixins.json"],
+  "depends": {"fabricloader": ">=0.18.4", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*"}
+}
