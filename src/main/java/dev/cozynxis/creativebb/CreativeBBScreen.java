@@ -8,7 +8,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -55,7 +55,7 @@ public final class CreativeBBScreen extends Screen {
     private void updateResults() {
         List<Item> found = new ArrayList<>();
         for (Item item : items) {
-            ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+            Identifier id = BuiltInRegistries.ITEM.getKey(item);
             String name = item.getDefaultInstance().getHoverName().getString().toLowerCase(Locale.ROOT);
             if (!name.contains(query) && !id.toString().contains(query)) continue;
             if (category==9 && !CreativeBBState.FAVORITES.contains(id)) continue;
@@ -64,7 +64,7 @@ public final class CreativeBBScreen extends Screen {
             found.add(item);
         }
         if (category==10) {
-            List<ResourceLocation> ordered = new ArrayList<>(CreativeBBState.RECENTS);
+            List<Identifier> ordered = new ArrayList<>(CreativeBBState.RECENTS);
             found.sort((a,b)->Integer.compare(ordered.indexOf(BuiltInRegistries.ITEM.getKey(b)),ordered.indexOf(BuiltInRegistries.ITEM.getKey(a))));
         }
         results=found; page=Math.min(page,Math.max(0,(found.size()-1)/pageSize()));
@@ -136,7 +136,7 @@ public final class CreativeBBScreen extends Screen {
         g.drawString(font,"< "+(page+1)+"/"+(maxPage()+1)+" >",left+w-78,fy+9,0xFFFFFFFF);
         super.render(g,mouseX,mouseY,delta);
         if(hovered!=null){
-            ResourceLocation id=BuiltInRegistries.ITEM.getKey(hovered);
+            Identifier id=BuiltInRegistries.ITEM.getKey(hovered);
             g.setTooltipForNextFrame(Component.literal(hovered.getDefaultInstance().getHoverName().getString()+" ["+id+"]"),mouseX,mouseY);
         }
     }
